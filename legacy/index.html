@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SevakOS — Community Relief Operating System</title>
+  <meta name="description" content="SevakOS: Unified Nervous System for Community Relief. FieldMind × NeedPulse × CrisisGrid × KarmaDAO" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <span class="logo-pulse"></span>
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <span class="logo-text">Sevak<span class="accent">OS</span></span>
+        <span class="logo-badge">NERVOUS SYSTEM v2.0</span>
+      </div>
+
+      <div class="nav-status">
+        <div class="status-dot active"></div>
+        <span class="status-text">All Systems Operational</span>
+        <span class="status-separator">|</span>
+        <span class="system-time" id="systemTime">--:--:-- IST</span>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-btn active" data-view="dashboard">
+          <i class="fas fa-th-large"></i> Dashboard
+        </button>
+        <button class="nav-btn" data-view="fieldmind">
+          <i class="fas fa-satellite-dish"></i> FieldMind
+        </button>
+        <button class="nav-btn" data-view="needpulse">
+          <i class="fas fa-brain"></i> NeedPulse
+        </button>
+        <button class="nav-btn" data-view="crisisgrid">
+          <i class="fas fa-map-marked-alt"></i> CrisisGrid
+        </button>
+        <button class="nav-btn" data-view="karmadao">
+          <i class="fas fa-coins"></i> KarmaDAO
+        </button>
+        <button class="nav-btn" data-view="ledger">
+          <i class="fas fa-link"></i> Trust Ledger
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO SECTION — 3D VISUALIZATION
+  ═══════════════════════════════════════════════ -->
+  <section class="hero-section" id="heroSection">
+    <canvas id="heroCanvas"></canvas>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        LIVE SYSTEM ACTIVE — CortexX Global Hackathon 2026
+      </div>
+
+      <h1 class="hero-title">
+        The <span class="gradient-text">Nervous System</span><br/>
+        of Community Relief
+      </h1>
+
+      <p class="hero-subtitle">
+        SevakOS connects four intelligence layers into one unified platform —
+        <br/>from voice reports in Tamil to on-chain funding in milliseconds.
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span class="metric-val" id="heroReports">0</span>
+          <span class="metric-label">Crisis Reports</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-card">
+          <span class="metric-val" id="heroFunded">₹0</span>
+          <span class="metric-label">Funded</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-card">
+          <span class="metric-val" id="heroVolunteers">0</span>
+          <span class="metric-label">Volunteers</span>
+        </div>
+        <div class="metric-divider"></div>
+        <div class="metric-card">
+          <span class="metric-val" id="heroWards">0</span>
+          <span class="metric-label">Wards Active</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-primary" id="generateMockBtn">
+          <i class="fas fa-bolt"></i> Generate Live Demo Data
+        </button>
+        <button class="btn-secondary" data-view="fieldmind" id="heroStartBtn">
+          <i class="fas fa-play"></i> Start Field Report
+        </button>
+      </div>
+
+      <div class="pipeline-visual">
+        <div class="pipeline-node active" data-layer="fieldmind">
+          <i class="fas fa-satellite-dish"></i>
+          <span>FieldMind</span>
+          <div class="node-status" id="pipelineField">Listening</div>
+        </div>
+        <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="pipeline-node" data-layer="needpulse">
+          <i class="fas fa-brain"></i>
+          <span>NeedPulse</span>
+          <div class="node-status" id="pipelineNeed">Analyzing</div>
+        </div>
+        <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="pipeline-node" data-layer="crisisgrid">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>CrisisGrid</span>
+          <div class="node-status" id="pipelineGrid">Mapping</div>
+        </div>
+        <div class="pipeline-arrow"><i class="fas fa-chevron-right"></i></div>
+        <div class="pipeline-node" data-layer="karmadao">
+          <i class="fas fa-coins"></i>
+          <span>KarmaDAO</span>
+          <div class="node-status" id="pipelineDao">Funding</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN APPLICATION — VIEW CONTAINER
+  ═══════════════════════════════════════════════ -->
+  <main class="app-main" id="appMain">
+
+    <!-- ── DASHBOARD VIEW ── -->
+    <div class="view active" id="view-dashboard">
+      <div class="view-header">
+        <h2><i class="fas fa-th-large accent"></i> Mission Control Dashboard</h2>
+        <div class="view-meta">
+          <span class="live-badge"><span class="pulse-dot"></span> LIVE</span>
+          <span id="dashLastUpdate">Last update: never</span>
+        </div>
+      </div>
+
+      <!-- System Health Bar -->
+      <div class="system-health-bar">
+        <div class="health-module" id="health-fieldmind">
+          <i class="fas fa-satellite-dish"></i>
+          <div class="health-info">
+            <span class="health-name">FieldMind</span>
+            <span class="health-val" id="hv-fieldmind">Idle</span>
+          </div>
+          <div class="health-indicator idle"></div>
+        </div>
+        <div class="health-module" id="health-needpulse">
+          <i class="fas fa-brain"></i>
+          <div class="health-info">
+            <span class="health-name">NeedPulse</span>
+            <span class="health-val" id="hv-needpulse">0 reports queued</span>
+          </div>
+          <div class="health-indicator idle"></div>
+        </div>
+        <div class="health-module" id="health-crisisgrid">
+          <i class="fas fa-map-marked-alt"></i>
+          <div class="health-info">
+            <span class="health-name">CrisisGrid</span>
+            <span class="health-val" id="hv-crisisgrid">No active crises</span>
+          </div>
+          <div class="health-indicator idle"></div>
+        </div>
+        <div class="health-module" id="health-karmadao">
+          <i class="fas fa-coins"></i>
+          <div class="health-info">
+            <span class="health-name">KarmaDAO</span>
+            <span class="health-val" id="hv-karmadao">Treasury: ₹0</span>
+          </div>
+          <div class="health-indicator idle"></div>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card critical">
+          <div class="kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="kpiCritical">0</span>
+            <span class="kpi-label">Critical Reports</span>
+          </div>
+          <div class="kpi-trend up" id="kpiCriticalTrend">—</div>
+        </div>
+        <div class="kpi-card moderate">
+          <div class="kpi-icon"><i class="fas fa-users"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="kpiAffected">0</span>
+            <span class="kpi-label">People Affected</span>
+          </div>
+          <div class="kpi-trend" id="kpiAffectedTrend">—</div>
+        </div>
+        <div class="kpi-card funded">
+          <div class="kpi-icon"><i class="fas fa-rupee-sign"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="kpiFunded">₹0</span>
+            <span class="kpi-label">Total Funded</span>
+          </div>
+          <div class="kpi-trend" id="kpiFundedTrend">—</div>
+        </div>
+        <div class="kpi-card volunteers">
+          <div class="kpi-icon"><i class="fas fa-hands-helping"></i></div>
+          <div class="kpi-body">
+            <span class="kpi-val" id="kpiVolunteers">0</span>
+            <span class="kpi-label">Active Volunteers</span>
+          </div>
+          <div class="kpi-trend" id="kpiVolunteerTrend">—</div>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid: Charts + Feed -->
+      <div class="dashboard-grid">
+        <!-- Ward Severity Chart -->
+        <div class="dash-panel chart-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-chart-bar accent"></i> Ward Severity Index</span>
+            <select class="panel-control" id="chartFilter">
+              <option value="all">All Wards</option>
+              <option value="critical">Critical Only</option>
+              <option value="top5">Top 5</option>
+            </select>
+          </div>
+          <div class="chart-container" style="height:280px">
+            <canvas id="wardChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Need Distribution -->
+        <div class="dash-panel chart-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-chart-pie accent"></i> Need Distribution</span>
+            <button class="panel-control btn-xs" id="refreshNeedChart">
+              <i class="fas fa-sync"></i>
+            </button>
+          </div>
+          <div class="chart-container" style="height:280px">
+            <canvas id="needChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Live Event Feed -->
+        <div class="dash-panel feed-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-rss accent"></i> Live Event Feed</span>
+            <span class="live-badge sm"><span class="pulse-dot"></span> STREAMING</span>
+          </div>
+          <div class="feed-stream" id="feedStream">
+            <div class="feed-empty">
+              <i class="fas fa-satellite"></i>
+              <p>Waiting for system data…<br/><small>Click "Generate Live Demo Data" to begin</small></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust Ledger Mini -->
+        <div class="dash-panel ledger-mini-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-link accent"></i> Trust Ledger (Recent)</span>
+            <button class="panel-control btn-xs" data-view="ledger">View All</button>
+          </div>
+          <div class="ledger-mini" id="ledgerMini">
+            <div class="feed-empty">
+              <i class="fas fa-cube"></i>
+              <p>No transactions yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surge Timeline Chart -->
+      <div class="dash-panel full-width">
+        <div class="panel-header">
+          <span><i class="fas fa-chart-line accent"></i> 48-Hour Surge Forecast</span>
+          <div class="panel-legend">
+            <span class="legend-dot critical"></span> Critical
+            <span class="legend-dot moderate"></span> Moderate
+            <span class="legend-dot stable"></span> Stable
+          </div>
+        </div>
+        <div class="chart-container" style="height:200px">
+          <canvas id="surgeChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FIELDMIND VIEW ── -->
+    <div class="view" id="view-fieldmind">
+      <div class="view-header">
+        <h2><i class="fas fa-satellite-dish accent"></i> FieldMind — Ground Reality Capture</h2>
+        <div class="view-meta">
+          <span class="tag-badge">Layer 1</span>
+          <span>Multi-modal field data ingestion</span>
+        </div>
+      </div>
+
+      <div class="fieldmind-layout">
+        <!-- Input Panel -->
+        <div class="fm-panel input-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-edit accent"></i> New Crisis Report</span>
+            <div class="input-mode-toggle">
+              <button class="mode-btn active" data-mode="text"><i class="fas fa-keyboard"></i> Text</button>
+              <button class="mode-btn" data-mode="voice"><i class="fas fa-microphone"></i> Voice</button>
+              <button class="mode-btn" data-mode="image"><i class="fas fa-camera"></i> Image</button>
+            </div>
+          </div>
+
+          <!-- Text Mode -->
+          <div class="input-mode active" id="mode-text">
+            <div class="form-group">
+              <label>Reporter Name</label>
+              <input type="text" id="fm-reporter" class="sevak-input" placeholder="e.g., Lakshmi Devi (ASHA Worker)" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Ward / Location</label>
+                <input type="text" id="fm-ward" class="sevak-input" placeholder="e.g., Ward 12, Thanjavur" />
+              </div>
+              <div class="form-group">
+                <label>Affected Families</label>
+                <input type="number" id="fm-families" class="sevak-input" placeholder="e.g., 47" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Crisis Type</label>
+              <select id="fm-crisis-type" class="sevak-select">
+                <option value="">Select crisis type…</option>
+                <option value="flood">🌊 Flood</option>
+                <option value="cyclone">🌀 Cyclone</option>
+                <option value="drought">☀️ Drought</option>
+                <option value="fire">🔥 Fire</option>
+                <option value="medical">🏥 Medical Emergency</option>
+                <option value="displacement">🏚️ Displacement</option>
+                <option value="food_shortage">🍚 Food Shortage</option>
+                <option value="infrastructure">🏗️ Infrastructure Damage</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Needs (Multi-select)</label>
+              <div class="needs-tags" id="needsTags">
+                <span class="need-tag" data-need="food">Food</span>
+                <span class="need-tag" data-need="water">Water</span>
+                <span class="need-tag" data-need="shelter">Shelter</span>
+                <span class="need-tag" data-need="medical">Medical</span>
+                <span class="need-tag" data-need="clothing">Clothing</span>
+                <span class="need-tag" data-need="evacuation">Evacuation</span>
+                <span class="need-tag" data-need="rescue">Rescue</span>
+                <span class="need-tag" data-need="counseling">Counseling</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Field Notes <small>(Natural language, any language)</small></label>
+              <textarea id="fm-notes" class="sevak-textarea" rows="4" placeholder="Describe the situation in your own words… e.g., 'Cyclone has damaged 47 homes near Panchayat office, families need immediate shelter and food…'"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Severity (AI will adjust)</label>
+                <select id="fm-severity" class="sevak-select">
+                  <option value="low">Low — Stable, needs monitoring</option>
+                  <option value="moderate">Moderate — Needs attention</option>
+                  <option value="high">High — Urgent response needed</option>
+                  <option value="critical">🔴 Critical — Immediate life threat</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>GPS / Landmark</label>
+                <input type="text" id="fm-location" class="sevak-input" placeholder="e.g., 10.7850, 79.1319" />
+              </div>
+            </div>
+            <button class="btn-primary full-width" id="submitReportBtn">
+              <i class="fas fa-paper-plane"></i> Submit Crisis Report
+            </button>
+          </div>
+
+          <!-- Voice Mode -->
+          <div class="input-mode" id="mode-voice">
+            <div class="voice-recorder">
+              <div class="voice-visual" id="voiceVisual">
+                <div class="voice-rings">
+                  <div class="vring"></div>
+                  <div class="vring"></div>
+                  <div class="vring"></div>
+                </div>
+                <button class="voice-btn" id="voiceBtn">
+                  <i class="fas fa-microphone" id="voiceIcon"></i>
+                </button>
+              </div>
+              <p class="voice-hint" id="voiceHint">Tap to start recording in your language<br/><small>Supports: Tamil, Hindi, Telugu, Kannada, Bengali</small></p>
+              <div class="voice-transcript" id="voiceTranscript" style="display:none">
+                <div class="transcript-label"><i class="fas fa-language"></i> Transcript (Sarvam AI STT)</div>
+                <div class="transcript-text" id="transcriptText"></div>
+                <div class="transcript-actions">
+                  <button class="btn-secondary sm" id="voiceSubmitBtn"><i class="fas fa-check"></i> Submit Report</button>
+                  <button class="btn-ghost sm" id="voiceRetryBtn"><i class="fas fa-redo"></i> Re-record</button>
+                </div>
+              </div>
+            </div>
+            <div class="voice-languages">
+              <span class="lang-chip active">Tamil</span>
+              <span class="lang-chip">Hindi</span>
+              <span class="lang-chip">Telugu</span>
+              <span class="lang-chip">Kannada</span>
+              <span class="lang-chip">Bengali</span>
+              <span class="lang-chip">Marathi</span>
+            </div>
+          </div>
+
+          <!-- Image Mode -->
+          <div class="input-mode" id="mode-image">
+            <div class="image-upload-zone" id="imageDropZone">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Drop an image or click to upload</p>
+              <small>Claude AI will extract crisis data automatically</small>
+              <input type="file" id="imageInput" accept="image/*,application/pdf,.csv" style="display:none" />
+            </div>
+            <div class="image-preview" id="imagePreview" style="display:none">
+              <img id="previewImg" src="" alt="Preview" />
+              <div class="image-ai-result" id="imageAIResult">
+                <div class="ai-processing">
+                  <span class="spinner"></span> Claude AI analyzing…
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JSON Output Panel -->
+        <div class="fm-panel json-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-code accent"></i> Structured Crisis Report (JSON)</span>
+            <div class="panel-controls">
+              <button class="btn-xs" id="copyJson"><i class="fas fa-copy"></i> Copy</button>
+              <button class="btn-xs btn-success" id="pushToNeedPulse" disabled>
+                <i class="fas fa-forward"></i> Push to NeedPulse
+              </button>
+            </div>
+          </div>
+          <pre class="json-display" id="jsonDisplay"><code id="jsonOutput">{
+  "status": "awaiting_input",
+  "message": "Submit a field report to generate a structured Crisis Report JSON",
+  "layers": ["FieldMind", "NeedPulse", "CrisisGrid", "KarmaDAO"]
+}</code></pre>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="fm-panel reports-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-list accent"></i> Recent Field Reports</span>
+            <span class="count-badge" id="reportCount">0 reports</span>
+          </div>
+          <div class="reports-list" id="reportsList">
+            <div class="feed-empty">
+              <i class="fas fa-clipboard-list"></i>
+              <p>No reports submitted yet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── NEEDPULSE VIEW ── -->
+    <div class="view" id="view-needpulse">
+      <div class="view-header">
+        <h2><i class="fas fa-brain accent"></i> NeedPulse — AI Prioritization Engine</h2>
+        <div class="view-meta">
+          <span class="tag-badge">Layer 2</span>
+          <span>Urgency scoring · Population weighting · Resource scarcity analysis</span>
+        </div>
+      </div>
+
+      <!-- Algorithm Visualization -->
+      <div class="algo-display">
+        <div class="algo-formula">
+          <span class="formula-label">Surge Score Formula</span>
+          <code class="formula-code">
+            S = (U × 0.40) + (P × 0.30) + (R × 0.20) + (V × 0.10) + Δweather + Δsocial
+          </code>
+          <div class="formula-legend">
+            <span><b>U</b> Urgency</span>
+            <span><b>P</b> Population</span>
+            <span><b>R</b> Resource Scarcity</span>
+            <span><b>V</b> Volunteer Gap</span>
+          </div>
+        </div>
+        <div class="algo-status">
+          <div class="algo-stat">
+            <span class="algo-stat-val" id="np-total">0</span>
+            <span class="algo-stat-label">Reports Analyzed</span>
+          </div>
+          <div class="algo-stat">
+            <span class="algo-stat-val" id="np-critical">0</span>
+            <span class="algo-stat-label">Critical Priority</span>
+          </div>
+          <div class="algo-stat">
+            <span class="algo-stat-val" id="np-avg-score">0.00</span>
+            <span class="algo-stat-label">Avg Surge Score</span>
+          </div>
+          <div class="algo-stat">
+            <span class="algo-stat-val" id="np-signals">0</span>
+            <span class="algo-stat-label">External Signals</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="np-controls">
+        <div class="filter-group">
+          <label>Filter by:</label>
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="critical">🔴 Critical</button>
+          <button class="filter-btn" data-filter="high">🟠 High</button>
+          <button class="filter-btn" data-filter="moderate">🟡 Moderate</button>
+          <button class="filter-btn" data-filter="low">🟢 Low</button>
+        </div>
+        <div class="sort-group">
+          <label>Sort by:</label>
+          <select class="sevak-select sm" id="npSort">
+            <option value="score">Surge Score ↓</option>
+            <option value="affected">Affected Population ↓</option>
+            <option value="time">Report Time ↓</option>
+            <option value="type">Crisis Type</option>
+          </select>
+        </div>
+        <button class="btn-primary sm" id="reanalyzBtn">
+          <i class="fas fa-sync"></i> Re-Analyze
+        </button>
+      </div>
+
+      <!-- Priority Queue -->
+      <div class="priority-queue" id="priorityQueue">
+        <div class="feed-empty large">
+          <i class="fas fa-brain"></i>
+          <p>No crisis reports in the pipeline<br/>
+          <small>Submit reports via FieldMind or generate demo data</small></p>
+          <button class="btn-secondary" id="npGenerateBtn">
+            <i class="fas fa-bolt"></i> Generate Demo Data
+          </button>
+        </div>
+      </div>
+
+      <!-- Signal Fusion Panel -->
+      <div class="signal-panel">
+        <div class="panel-header">
+          <span><i class="fas fa-satellite accent"></i> External Signal Fusion</span>
+          <button class="btn-xs" id="refreshSignals"><i class="fas fa-sync"></i> Refresh</button>
+        </div>
+        <div class="signals-grid" id="signalsGrid">
+          <div class="signal-card weather">
+            <div class="signal-icon"><i class="fas fa-cloud-rain"></i></div>
+            <div class="signal-info">
+              <span class="signal-name">IMD Weather Alert</span>
+              <span class="signal-val" id="sig-weather">Fetching…</span>
+            </div>
+            <div class="signal-severity moderate">MOD</div>
+          </div>
+          <div class="signal-card social">
+            <div class="signal-icon"><i class="fab fa-twitter"></i></div>
+            <div class="signal-info">
+              <span class="signal-name">Social Signals (X)</span>
+              <span class="signal-val" id="sig-social">Fetching…</span>
+            </div>
+            <div class="signal-severity low">LOW</div>
+          </div>
+          <div class="signal-card resource">
+            <div class="signal-icon"><i class="fas fa-boxes"></i></div>
+            <div class="signal-info">
+              <span class="signal-name">Resource Inventory</span>
+              <span class="signal-val" id="sig-resource">Fetching…</span>
+            </div>
+            <div class="signal-severity high">HIGH</div>
+          </div>
+          <div class="signal-card volunteer">
+            <div class="signal-icon"><i class="fas fa-user-check"></i></div>
+            <div class="signal-info">
+              <span class="signal-name">Volunteer Availability</span>
+              <span class="signal-val" id="sig-volunteer">Fetching…</span>
+            </div>
+            <div class="signal-severity moderate">MOD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CRISISGRID VIEW ── -->
+    <div class="view" id="view-crisisgrid">
+      <div class="view-header">
+        <h2><i class="fas fa-map-marked-alt accent"></i> CrisisGrid — Live Command View</h2>
+        <div class="view-meta">
+          <span class="tag-badge">Layer 3</span>
+          <span>Real-time ward heatmap · 48-hour surge forecast · Multi-NGO coordination</span>
+          <span class="live-badge"><span class="pulse-dot"></span> LIVE</span>
+        </div>
+      </div>
+
+      <div class="crisisgrid-layout">
+        <!-- Map Visualization -->
+        <div class="map-panel">
+          <div class="map-controls">
+            <div class="map-toggle-group">
+              <button class="map-toggle active" data-map-layer="current">Current</button>
+              <button class="map-toggle" data-map-layer="forecast">48h Forecast</button>
+              <button class="map-toggle" data-map-layer="volunteers">Volunteers</button>
+            </div>
+            <div class="map-legend-inline">
+              <span class="ml-dot critical"></span>Critical
+              <span class="ml-dot high"></span>High
+              <span class="ml-dot moderate"></span>Moderate
+              <span class="ml-dot stable"></span>Stable
+            </div>
+          </div>
+
+          <!-- SVG Map Visualization -->
+          <div class="map-container" id="mapContainer">
+            <canvas id="gridCanvas"></canvas>
+            <div class="map-tooltip" id="mapTooltip" style="display:none"></div>
+          </div>
+
+          <!-- Map Stats Bar -->
+          <div class="map-stats">
+            <div class="map-stat">
+              <i class="fas fa-exclamation-circle"></i>
+              <span id="ms-critical">0</span> Critical Zones
+            </div>
+            <div class="map-stat">
+              <i class="fas fa-users"></i>
+              <span id="ms-affected">0</span> People at Risk
+            </div>
+            <div class="map-stat">
+              <i class="fas fa-truck"></i>
+              <span id="ms-resources">0</span> Resources Deployed
+            </div>
+            <div class="map-stat">
+              <i class="fas fa-user-shield"></i>
+              <span id="ms-volunteers">0</span> Volunteers Active
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Sidebar -->
+        <div class="grid-sidebar">
+          <!-- Active Incidents -->
+          <div class="sidebar-panel incidents-panel">
+            <div class="panel-header">
+              <span><i class="fas fa-fire accent"></i> Active Incidents</span>
+              <span class="count-badge" id="incidentCount">0</span>
+            </div>
+            <div class="incidents-list" id="incidentsList">
+              <div class="feed-empty sm">
+                <i class="fas fa-shield-alt"></i>
+                <p>No active incidents</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volunteer Deployment -->
+          <div class="sidebar-panel volunteers-panel">
+            <div class="panel-header">
+              <span><i class="fas fa-users accent"></i> Volunteer Deployments</span>
+              <button class="btn-xs" id="deployVolBtn">+ Deploy</button>
+            </div>
+            <div class="volunteers-list" id="volunteersList">
+              <div class="feed-empty sm">
+                <p>No deployments</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert Feed -->
+          <div class="sidebar-panel alerts-panel">
+            <div class="panel-header">
+              <span><i class="fas fa-bell accent"></i> System Alerts</span>
+              <span class="count-badge alert" id="alertCount">0</span>
+            </div>
+            <div class="alerts-list" id="alertsList">
+              <div class="feed-empty sm">
+                <p>All clear</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── KARMADAO VIEW ── -->
+    <div class="view" id="view-karmadao">
+      <div class="view-header">
+        <h2><i class="fas fa-coins accent"></i> KarmaDAO — Community Governance & Funding</h2>
+        <div class="view-meta">
+          <span class="tag-badge">Layer 4</span>
+          <span>Smart contract treasury · Gas-free voting · SBT credentials · Trust Ledger</span>
+        </div>
+      </div>
+
+      <!-- Treasury Overview -->
+      <div class="treasury-overview">
+        <div class="treasury-card main">
+          <div class="treasury-icon"><i class="fas fa-university"></i></div>
+          <div class="treasury-info">
+            <span class="treasury-val" id="treasuryTotal">₹0</span>
+            <span class="treasury-label">Ward Treasury Total</span>
+          </div>
+          <div class="treasury-bar-wrap">
+            <div class="treasury-bar"><div class="treasury-fill" id="treasuryFill" style="width:0%"></div></div>
+            <span class="treasury-pct" id="treasuryPct">0% deployed</span>
+          </div>
+        </div>
+        <div class="treasury-stat">
+          <span class="ts-val" id="ts-proposals">0</span>
+          <span class="ts-label">Active Proposals</span>
+        </div>
+        <div class="treasury-stat">
+          <span class="ts-val" id="ts-funded">0</span>
+          <span class="ts-label">Funded This Month</span>
+        </div>
+        <div class="treasury-stat">
+          <span class="ts-val" id="ts-karma">0</span>
+          <span class="ts-label">Total KarmaPoints</span>
+        </div>
+        <div class="treasury-stat">
+          <span class="ts-val" id="ts-sbts">0</span>
+          <span class="ts-label">SBTs Minted</span>
+        </div>
+      </div>
+
+      <!-- DAO Layout -->
+      <div class="dao-layout">
+        <!-- Proposals Panel -->
+        <div class="dao-panel proposals-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-vote-yea accent"></i> Active Proposals</span>
+            <button class="btn-primary sm" id="createProposalBtn">
+              <i class="fas fa-plus"></i> New Proposal
+            </button>
+          </div>
+          <div class="proposals-list" id="proposalsList">
+            <div class="feed-empty">
+              <i class="fas fa-vote-yea"></i>
+              <p>No proposals yet<br/><small>Select a crisis from NeedPulse to auto-generate</small></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Volunteer Registry -->
+        <div class="dao-panel volunteers-registry">
+          <div class="panel-header">
+            <span><i class="fas fa-id-badge accent"></i> Volunteer SBT Registry</span>
+            <button class="btn-xs" id="mintSBTBtn">+ Mint SBT</button>
+          </div>
+          <div class="sbt-list" id="sbtList">
+            <div class="feed-empty sm">
+              <i class="fas fa-certificate"></i>
+              <p>No SBTs minted</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contribute Panel -->
+        <div class="dao-panel contribute-panel">
+          <div class="panel-header">
+            <span><i class="fas fa-hand-holding-heart accent"></i> Contribute Karma</span>
+          </div>
+          <div class="contribute-form" id="contributeForm">
+            <div class="wallet-display">
+              <div class="wallet-icon"><i class="fas fa-wallet"></i></div>
+              <div class="wallet-info">
+                <span class="wallet-addr" id="walletAddr">Not Connected</span>
+                <span class="karma-balance">Karma Balance: <strong id="karmaBalance">0</strong></span>
+              </div>
+              <button class="btn-secondary sm" id="connectWalletBtn">
+                <i class="fas fa-plug"></i> Connect
+              </button>
+            </div>
+            <div class="contribute-fields" id="contributeFields">
+              <div class="form-group">
+                <label>Select Proposal</label>
+                <select class="sevak-select" id="contributeProposal">
+                  <option>No active proposals</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Karma Amount (₹)</label>
+                <div class="amount-input-wrap">
+                  <span class="currency-sym">₹</span>
+                  <input type="number" class="sevak-input" id="karmaAmount" placeholder="500" min="10" />
+                </div>
+              </div>
+              <div class="karma-presets">
+                <button class="preset-btn" data-amount="100">₹100</button>
+                <button class="preset-btn" data-amount="500">₹500</button>
+                <button class="preset-btn" data-amount="1000">₹1,000</button>
+                <button class="preset-btn" data-amount="5000">₹5,000</button>
+              </div>
+              <button class="btn-primary full-width" id="contributeBtn">
+                <i class="fas fa-coins"></i> Contribute Karma
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TRUST LEDGER VIEW ── -->
+    <div class="view" id="view-ledger">
+      <div class="view-header">
+        <h2><i class="fas fa-link accent"></i> Trust Ledger — Immutable Transaction Log</h2>
+        <div class="view-meta">
+          <span class="tag-badge blockchain">On-Chain Simulation</span>
+          <span>Polygon Mumbai Testnet · Every action is permanently logged</span>
+        </div>
+      </div>
+
+      <!-- Blockchain Stats -->
+      <div class="chain-stats">
+        <div class="chain-stat">
+          <span class="cs-val" id="cs-blocks">0</span>
+          <span class="cs-label">Blocks Logged</span>
+        </div>
+        <div class="chain-stat">
+          <span class="cs-val" id="cs-txns">0</span>
+          <span class="cs-label">Transactions</span>
+        </div>
+        <div class="chain-stat">
+          <span class="cs-val" id="cs-hash">—</span>
+          <span class="cs-label">Latest Block Hash</span>
+        </div>
+        <div class="chain-stat">
+          <span class="cs-val" id="cs-integrity">✓ VALID</span>
+          <span class="cs-label">Chain Integrity</span>
+        </div>
+      </div>
+
+      <!-- Ledger Table -->
+      <div class="ledger-panel">
+        <div class="panel-header">
+          <span><i class="fas fa-table accent"></i> Transaction Log</span>
+          <div class="ledger-controls">
+            <input type="text" class="sevak-input sm" id="ledgerSearch" placeholder="Search by hash, type…" />
+            <select class="sevak-select sm" id="ledgerTypeFilter">
+              <option value="all">All Types</option>
+              <option value="REPORT_SUBMITTED">Reports</option>
+              <option value="PROPOSAL_CREATED">Proposals</option>
+              <option value="KARMA_CONTRIBUTED">Contributions</option>
+              <option value="PROPOSAL_FUNDED">Funded</option>
+              <option value="SBT_MINTED">SBTs</option>
+              <option value="VOLUNTEER_DEPLOYED">Deployments</option>
+            </select>
+            <button class="btn-xs" id="exportLedger">
+              <i class="fas fa-download"></i> Export
+            </button>
+          </div>
+        </div>
+        <div class="ledger-table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Block #</th>
+                <th>TX Hash</th>
+                <th>Timestamp</th>
+                <th>Type</th>
+                <th>Actor</th>
+                <th>Details</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody">
+              <tr>
+                <td colspan="8" class="empty-row">
+                  <i class="fas fa-cube"></i> No transactions recorded yet
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       MODALS
+  ═══════════════════════════════════════════════ -->
+
+  <!-- Proposal Modal -->
+  <div class="modal-overlay" id="proposalModal" style="display:none">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-vote-yea accent"></i> Funding Proposal</h3>
+        <button class="modal-close" id="closeProposalModal">×</button>
+      </div>
+      <div class="modal-body" id="proposalModalBody">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Notification -->
+  <div class="tx-notification" id="txNotification" style="display:none">
+    <div class="tx-icon"><i class="fas fa-check-circle"></i></div>
+    <div class="tx-info">
+      <span class="tx-title">Transaction Confirmed</span>
+      <span class="tx-hash" id="txHash"></span>
+    </div>
+    <div class="tx-chain">Polygon ✓</div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JS Modules -->
+  <script src="js/state.js"></script>
+  <script src="js/api-gateway.js"></script>
+  <script src="js/fieldmind.js"></script>
+  <script src="js/needpulse.js"></script>
+  <script src="js/crisisgrid.js"></script>
+  <script src="js/karmadao.js"></script>
+  <script src="js/trust-ledger.js"></script>
+  <script src="js/mock-generator.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/hero3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
